@@ -90,7 +90,7 @@ hucreler = [
         "        derinlik = root.rstrip(os.sep).count(os.sep) - kok_derinlik",
         "        if derinlik >= maks_derinlik:",
         "            dirs[:] = []",
-        "        for dosya in sorted(files):",
+        "        for dosya in sorted(files, key=lambda s: ('_V2' not in s.upper(), s)):",
         "            if not dosya.lower().endswith('.gguf'):",
         "                continue",
         "            for anahtar, desen in DESENLER.items():",
