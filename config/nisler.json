@@ -1,0 +1,31 @@
+{
+  "hedef_video_sayisi": 30,
+  "maks_sure_sn": 95,
+  "min_izlenme": 10000,
+  "sorgular": [
+    {
+      "nis": "Paralel_Gunluk_TR",
+      "sorgu": "ya şöyle olsaydın shorts"
+    },
+    {
+      "nis": "Alternatif_Tarih_TR",
+      "sorgu": "tarihte bir gün yaşasaydın shorts"
+    },
+    {
+      "nis": "Ilginc_Tarih_TR",
+      "sorgu": "ilginç tarih bilgileri shorts"
+    },
+    {
+      "nis": "Yasak_Gizem_TR",
+      "sorgu": "girilmesi yasak yerler shorts"
+    },
+    {
+      "nis": "What_If_Global",
+      "sorgu": "what if history shorts"
+    },
+    {
+      "nis": "POV_History_Global",
+      "sorgu": "pov medieval history shorts"
+    }
+  ]
+}

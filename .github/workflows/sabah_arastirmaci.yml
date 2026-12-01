@@ -1,0 +1,42 @@
+name: Sabah Viral Shorts Araştırmacısı
+
+on:
+  schedule:
+    - cron: '30 4 * * *' # Her sabah 07:30 TR saati (UTC+3)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  arastir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bağımlılıkları kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -q yt-dlp
+
+      - name: Viral YouTube Shorts araştırmasını çalıştır
+        run: |
+          python scripts/arastirmaci.py
+
+      - name: Sonuçları GitHub'a kaydet
+        run: |
+          git config user.name "Sabah Shorts Botu"
+          git config user.email "bot@users.noreply.github.com"
+          git add veriler/
+          if git diff --staged --quiet; then
+            echo "Verilerde değişiklik yok."
+          else
+            git commit -m "Sabah viral Shorts araştırması güncellendi [skip ci]"
+            git push
+          fi
